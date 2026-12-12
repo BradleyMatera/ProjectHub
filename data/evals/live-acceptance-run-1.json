@@ -486,7 +486,7 @@
       "proseSource": "DIRECT_KB",
       "quality": "GOOD",
       "reason": null,
-      "reply": "You can contact Bradley through the contact form at bradleymatera.dev, by email at bradmatera@gmail.com, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
+      "reply": "You can contact Bradley through the contact form at bradleymatera.dev, by email at https://bradleymatera.dev/contact/, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
       "contract": {
         "intent": "FOLLOW_UP",
         "subIntent": "SKILL_EVIDENCE",
@@ -512,7 +512,7 @@
           },
           {
             "type": "supporting_evidence",
-            "value": "You can contact Bradley through the contact form at bradleymatera.dev, by email at bradmatera@gmail.com, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
+            "value": "You can contact Bradley through the contact form at bradleymatera.dev, by email at https://bradleymatera.dev/contact/, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
             "sourceEntity": null,
             "evidenceStrength": null
           }
@@ -520,7 +520,7 @@
         "optionalFacts": [],
         "rankedFacts": [
           {
-            "text": "You can contact Bradley through the contact form at bradleymatera.dev, by email at bradmatera@gmail.com, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
+            "text": "You can contact Bradley through the contact form at bradleymatera.dev, by email at https://bradleymatera.dev/contact/, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
             "sourceEntity": null,
             "evidenceStrength": null,
             "score": 8,
@@ -528,7 +528,7 @@
           }
         ],
         "keyFacts": [
-          "You can contact Bradley through the contact form at bradleymatera.dev, by email at bradmatera@gmail.com, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera."
+          "You can contact Bradley through the contact form at bradleymatera.dev, by email at https://bradleymatera.dev/contact/, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera."
         ],
         "evidenceStrength": null,
         "boundary": null,
@@ -562,7 +562,7 @@
         },
         "forbiddenClaims": [],
         "policyMode": "NORMAL",
-        "naturalInstructions": "FACT_STATE: No verified evidence. State uncertainty clearly and do not invent a positive answer.\nCLAIM_CEILING: The strongest allowed claim is \"no verified evidence for <topic>\". Do not exceed this ceiling.\nDiscuss contact as candidate evidence, not as a dictionary definition.\nYou MUST name these in your answer: contact\nInclude these specific details: You can contact Bradley through the contact form at bradleymatera.dev, by email at bradmatera@gmail.com, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.\nAnswer the requested skill question directly\nName the strongest verified usage example\nState whether the evidence is project, internship, education, certification, or professional\nDo not give a generic answer. Use specific project names, technologies, and details from the facts."
+        "naturalInstructions": "FACT_STATE: No verified evidence. State uncertainty clearly and do not invent a positive answer.\nCLAIM_CEILING: The strongest allowed claim is \"no verified evidence for <topic>\". Do not exceed this ceiling.\nDiscuss contact as candidate evidence, not as a dictionary definition.\nYou MUST name these in your answer: contact\nInclude these specific details: You can contact Bradley through the contact form at bradleymatera.dev, by email at https://bradleymatera.dev/contact/, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.\nAnswer the requested skill question directly\nName the strongest verified usage example\nState whether the evidence is project, internship, education, certification, or professional\nDo not give a generic answer. Use specific project names, technologies, and details from the facts."
       }
     },
     {

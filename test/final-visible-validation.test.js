@@ -4,7 +4,7 @@ const { validateLocalConversationReply } = require('../lib/local-conversation');
 
 describe('final-visible validation', () => {
   it('accepts a grounded, complete reply that addresses the question', () => {
-    const source = 'Bradley Matera is a junior software developer. He used React, JavaScript, and Node.js in ProjectHub. He attended Full Sail University and has a 3.64 GPA. He can be reached at bradmatera@gmail.com.';
+    const source = 'Bradley Matera is a junior software developer. He used React, JavaScript, and Node.js in ProjectHub. He attended Full Sail University and has a 3.64 GPA. He can be reached at https://bradleymatera.dev/contact/.';
     const reply = 'Bradley used React and JavaScript in ProjectHub.';
     const question = 'What tech did Bradley use in ProjectHub?';
     assert.strictEqual(validateLocalConversationReply(reply, source, question), true, 'valid grounded reply should be accepted');
