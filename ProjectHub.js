@@ -1407,6 +1407,72 @@ function setupChatUI(projects, codePens, suggestions, handleQuery, fetchAllGitHu
       font-style: italic;
     }
 
+    .thinking-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-top: 8px;
+      font-size: 11.5px;
+      line-height: 1.4;
+    }
+
+    .thinking-step {
+      display: flex;
+      align-items: baseline;
+      gap: 7px;
+      opacity: 0.42;
+      transition: opacity 200ms ease;
+    }
+
+    .thinking-step .step-dot {
+      flex: 0 0 auto;
+      width: 5px;
+      height: 5px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.7;
+    }
+
+    .thinking-step.is-active {
+      opacity: 1;
+    }
+
+    .thinking-step.is-active .step-dot {
+      background: var(--ph-accent);
+      animation: step-pulse 1.1s ease-in-out infinite;
+    }
+
+    .thinking-step.is-done {
+      opacity: 0.55;
+    }
+
+    .thinking-step.is-done .step-label::after {
+      content: " ✓";
+      color: var(--ph-accent);
+    }
+
+    .thinking-elapsed {
+      font-variant-numeric: tabular-nums;
+      font-style: normal;
+    }
+
+    .thinking-slow {
+      display: none;
+      margin-top: 4px;
+      font-size: 11px;
+      opacity: 0.6;
+      font-style: normal;
+    }
+
+    .thinking-slow.is-visible {
+      display: block;
+    }
+
+    @keyframes step-pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.6); opacity: 0.55; }
+    }
+
     @keyframes typing-dot {
       0%, 80%, 100% { transform: translateY(0); opacity: .45; }
       35% { transform: translateY(-4px); opacity: 1; }
@@ -1634,7 +1700,10 @@ function setupChatUI(projects, codePens, suggestions, handleQuery, fetchAllGitHu
 
   // Reveal HTML reply word-by-word for a consistent, human-like typing effect.
   // Tags (including those with spaces in attributes) are emitted whole;
-  // text tokens are emitted one whitespace-delimited piece at a time.
+  // whitespace is merged into the preceding word so every tick adds a visible
+  // word. The per-word delay adapts to reply length so long answers finish in
+  // about the same time as short ones instead of dragging at a fixed cadence.
+  const TYPE_TARGET_MS = 1400;
   function typeHtml(contentEl, html, wordDelayMs = 32) {
     return new Promise(resolve => {
       const tokens = [];
@@ -1654,15 +1723,27 @@ function setupChatUI(projects, codePens, suggestions, handleQuery, fetchAllGitHu
         tokens.push(...text.split(/(\s+)/).filter(Boolean));
       }
 
+      const merged = [];
+      for (const token of tokens) {
+        if (!token.startsWith('<') && /^\s+$/.test(token) && merged.length) {
+          merged[merged.length - 1] += token;
+        } else {
+          merged.push(token);
+        }
+      }
+
+      const wordCount = merged.filter(t => !t.startsWith('<')).length || 1;
+      const effectiveDelay = Math.max(6, Math.min(wordDelayMs, Math.floor(TYPE_TARGET_MS / wordCount)));
+
       let i = 0;
       let buffer = '';
       function next() {
-        if (i >= tokens.length) {
+        if (i >= merged.length) {
           contentEl.innerHTML = buffer;
           resolve();
           return;
         }
-        const token = tokens[i++];
+        const token = merged[i++];
         if (token.startsWith('<')) {
           buffer += token;
         } else {
@@ -1672,31 +1753,42 @@ function setupChatUI(projects, codePens, suggestions, handleQuery, fetchAllGitHu
         const followBottom = isNearBottom();
         contentEl.innerHTML = buffer;
         if (followBottom) chatOutput.scrollTo({ top: chatOutput.scrollHeight, behavior: "instant" });
-        setTimeout(next, wordDelayMs);
+        setTimeout(next, token.startsWith('<') ? 0 : effectiveDelay);
       }
       next();
     });
   }
 
   function appendTypingStatus() {
-    const row = appendMessage("bot", botLabel, `<span class="typing-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></span><span class="thinking-tip"></span>`, { statusId: "thinking-status" });
-    const tips = [
-      "Reading Bradley's project data…",
-      "Checking his AWS background…",
-      "Writing an honest answer…",
-      "Double-checking the facts…",
-      "Asking the local model to phrase it clearly…"
-    ];
-    let tipIndex = 0;
-    const tipEl = row.querySelector(".thinking-tip");
-    if (tipEl) {
-      const timer = setInterval(() => {
-        if (!document.body.contains(row)) { clearInterval(timer); return; }
-        tipEl.textContent = tips[tipIndex % tips.length];
-        tipIndex++;
-      }, 3000);
-      row.dataset.tipTimer = String(timer);
-    }
+    const row = appendMessage("bot", botLabel, `
+      <span class="typing-bubble"><span class="typing-dot"></span><span class="typing-dot"></span><span class="typing-dot"></span></span>
+      <span class="thinking-steps">
+        <span class="thinking-step" data-step="0"><span class="step-dot"></span><span class="step-label">Searching Bradley's verified profile data</span></span>
+        <span class="thinking-step" data-step="1"><span class="step-dot"></span><span class="step-label">Generating a reply · Llama 3.1 8B on Cloudflare Workers AI</span></span>
+        <span class="thinking-step" data-step="2"><span class="step-dot"></span><span class="step-label">Checking the reply against verified facts</span></span>
+      </span>
+      <span class="thinking-tip"><span class="thinking-elapsed">0.0s</span></span>
+      <span class="thinking-slow">Still generating — free-tier inference can take a few extra seconds.</span>
+    `, { statusId: "thinking-status" });
+    const steps = [...row.querySelectorAll(".thinking-step")];
+    const elapsedEl = row.querySelector(".thinking-elapsed");
+    const slowEl = row.querySelector(".thinking-slow");
+    const startedAt = Date.now();
+    // Approximate stage boundaries for the real backend pipeline: retrieval is
+    // typically sub-500ms, generation ~0.5-2s, grounding validation trails it.
+    const STAGE_MS = [450, 1800];
+    const timer = setInterval(() => {
+      if (!document.body.contains(row)) { clearInterval(timer); return; }
+      const elapsed = Date.now() - startedAt;
+      if (elapsedEl) elapsedEl.textContent = `${(elapsed / 1000).toFixed(1)}s`;
+      if (slowEl) slowEl.classList.toggle("is-visible", elapsed > 7000);
+      const active = elapsed < STAGE_MS[0] ? 0 : elapsed < STAGE_MS[0] + STAGE_MS[1] ? 1 : 2;
+      steps.forEach((step, i) => {
+        step.classList.toggle("is-done", i < active);
+        step.classList.toggle("is-active", i === active);
+      });
+    }, 100);
+    row.dataset.tipTimer = String(timer);
     return row;
   }
 

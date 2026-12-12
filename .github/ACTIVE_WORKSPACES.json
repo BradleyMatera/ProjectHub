@@ -3,6 +3,15 @@
   "sourceOfTruth": "GitHub",
   "workspaces": [
     {
+      "branch": "fix/scout-generation-status",
+      "purpose": "Widget generation-status UX (staged pipeline indicator, elapsed counter, adaptive fast typing) + degenerate-reply recovery (bare 'Unknown' never surfaces) — PR #34 to develop",
+      "status": "github-backed-active",
+      "remote": "origin/fix/scout-generation-status",
+      "checkpoint": "5a41c57",
+      "checkpointSemantics": "published-head",
+      "note": "Branched from develop e74ac22b. PR #34 open to develop. After merge: staging mirror (PROJECTHUB_DEV_TOKEN 403 — manual mirror or rotate token), release PR to master, backend redeploy (also picks up undeployed master commit 57e385c), Pages redeploy."
+    },
+    {
       "branch": "fix/post-integration-semantic-reliability",
       "purpose": "PR #31 tenant-neutrality and anti-overfit cleanup on Scout/ProjectHub",
       "status": "github-backed-active",

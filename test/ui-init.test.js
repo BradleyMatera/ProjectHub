@@ -173,6 +173,9 @@ async function scrollMetrics(page) {
 }
 
 const longReply = Array.from({ length: 24 }, (_, index) => `<p>Regression paragraph ${index}: a sufficiently long response for checking the scroll position.</p>`).join('');
+// Long enough to keep streaming past the manual-scroll checkpoints even at the
+// fastest adaptive typing cadence (~6ms/word floor → >10s total).
+const veryLongReply = Array.from({ length: 140 }, (_, index) => `<p>Regression paragraph ${index}: a sufficiently long response for checking the scroll position while content keeps growing.</p>`).join('');
 
 async function scrollHarness(t) {
   const harness = await delayedReplyHarness(t);
@@ -266,7 +269,7 @@ test('scroll preserves a manually chosen position while a long response keeps gr
   const { page } = await scrollHarness(t);
   await page.locator('#chat-input').fill('What AWS experience does Bradley have?');
   await page.locator('.send-button').click();
-  await resolveReply(page, 1, longReply);
+  await resolveReply(page, 1, veryLongReply);
   await page.clock.runFor(1500);
   await page.locator('#chat-output').evaluate(output => {
     output.scrollTo({ top: 100, behavior: 'instant' });
