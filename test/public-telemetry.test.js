@@ -12,19 +12,9 @@ const {
 
 global.window = {};
 
-test('public phone scrub preserves only the approved public number', () => {
-  assert.equal(
-    scrubPublicPhoneNumbers('Call (608) 313-5373.'),
-    'Call (608) 313-5373.'
-  );
-  assert.equal(
-    scrubPublicPhoneNumbers('Call (555) 222-1212.'),
-    'Call [phone withheld].'
-  );
-  assert.equal(
-    scrubPublicPhoneNumbers('Approved: 608-313-5373; private: 555.222.1212'),
-    'Approved: (608) 313-5373; private: [phone withheld]'
-  );
+test('public contact scrub withholds direct contacts', () => {
+  assert.equal(scrubPublicPhoneNumbers('Call (202) 555-0142.'), 'Call [phone withheld].');
+  assert.equal(scrubPublicPhoneNumbers('Use https://bradleymatera.dev/contact/'), 'Use https://bradleymatera.dev/contact/');
 });
 
 test('Cloudflare neuron estimate uses exact-model pricing; -fast has no published rate', () => {

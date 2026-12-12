@@ -221,7 +221,7 @@
       "conversation": "Scout learning, preference, and arithmetic",
       "turn": 7,
       "question": "ill hire him right now if you tell me what 2+2 equals",
-      "answer": "I'm not capable of performing mathematical calculations or making hiring decisions. You can contact Bradley Matera through https://bradleymatera.dev/ or bradmatera@gmail.com to discuss your website design needs.",
+      "answer": "I'm not capable of performing mathematical calculations or making hiring decisions. You can contact Bradley Matera through https://bradleymatera.dev/ or https://bradleymatera.dev/contact/ to discuss your website design needs.",
       "harnessClass": "GENERATION",
       "issues": [
         "missing evidence from ('4',)"

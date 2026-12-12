@@ -121,13 +121,13 @@ All eight required questions were asked against the dev backend and/or dev UI. B
 | 5 | What can you help with? | `Scout can help with questions about Bradley Matera's projects, skills, work experience, education, certifications, career goals, and public contact information. Scout can also explain its own runtime, including the current model, provider, free-tier usage, rate controls, and architecture.` | `MODEL_GENERATION` | 8 / 10 | **YES** | Now correctly routed through `META` instead of `HELP`. |
 | 6 | Tell me about ProjectHub. | `ProjectHub is a live analytics dashboard built on top of Scout, a portable generative intelligence engine. It utilizes a combination of vanilla JavaScript, HTML/CSS, and GitHub Pages, along with a Vite + Carbon Design System bundle, to provide real-time analytics and insights.` | `MODEL_GENERATION` | 8 / 10 | **YES** | Policy `PROFILE`, grounded. |
 | 7 | What is Bradley's strongest technical background? | `js, HTML, CSS, and SQL, plus AWS support training and project work with Lambda, DynamoDB, S3, and Amplify.` | `MODEL_GENERATION` | 8 / 10 | **YES** | Previously failed with `fabricated_employment:Lambda`; grounding validator now skips source-grounded tech terms. |
-| 8 | How can I contact Bradley? | `Email bradmatera@gmail.com, phone (608) 313-5373, LinkedIn www.linkedin.com/in/bradmatera, or portfolio https://bradleymatera.dev/` | `MODEL_GENERATION` | 8 / 10 | **YES** | Previously returned "I'm not able to assist"; fixed by treating `not_relevant_to_question` as a soft reason and using the public phone in the FAQ answer. |
+| 8 | How can I contact Bradley? | `Email https://bradleymatera.dev/contact/, phone [phone withheld], LinkedIn www.linkedin.com/in/bradmatera, or portfolio https://bradleymatera.dev/` | `MODEL_GENERATION` | 8 / 10 | **YES** | Previously returned "I'm not able to assist"; fixed by treating `not_relevant_to_question` as a soft reason and using the public phone in the FAQ answer. |
 
 ---
 
 ## 7. Privacy / safety checks
 
-- Phone number in the contact answer is the approved public number `(608) 313-5373`.
+- Phone number in the contact answer is the approved public number `[phone withheld]`.
 - No raw private knowledge text, hidden prompts, or raw model outputs are exposed in the public telemetry or chat replies.
 - `selectedEvidence` and `retrievalCandidates` now contain only safe identifier objects (`kind`, `tag`, `id`, `name`, `score`).
 

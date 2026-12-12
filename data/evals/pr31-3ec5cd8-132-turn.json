@@ -643,10 +643,10 @@
           }
         ],
         "toolEnrichment": "",
-        "rawPrimary": "Bradley Matera's public contact methods include email bradmatera@gmail.com, phone (608) 313-5373, LinkedIn https://www.linkedin.com/in/bradmatera, GitHub https://github.com/BradleyMatera, and portfolio https://bradleymatera.dev.",
+        "rawPrimary": "Bradley Matera's public contact methods include email https://bradleymatera.dev/contact/, phone [phone withheld], LinkedIn https://www.linkedin.com/in/bradmatera, GitHub https://github.com/BradleyMatera, and portfolio https://bradleymatera.dev.",
         "rawRepair": null
       },
-      "reply": "Bradley Matera's public contact methods include email bradmatera@gmail.com, phone (608) 313-5373, LinkedIn https://www.linkedin.com/in/bradmatera, GitHub https://github.com/BradleyMatera, and portfolio https://bradleymatera.dev.",
+      "reply": "Bradley Matera's public contact methods include email https://bradleymatera.dev/contact/, phone [phone withheld], LinkedIn https://www.linkedin.com/in/bradmatera, GitHub https://github.com/BradleyMatera, and portfolio https://bradleymatera.dev.",
       "previousReply": "Bradley Matera has written blogs titled 'The Day My Gatsby Nav Bar Made Me Question Reality', 'Testing That I Actually Run: A Small Pyramid', 'The AI Review Trap: Why Verification Matters More Than Prompting', and 'Senior Engineers Complaining About Juniors Are Missing the Point'."
     },
     {
@@ -2089,10 +2089,10 @@
           }
         ],
         "toolEnrichment": "",
-        "rawPrimary": "You can contact Bradley through his email at bradmatera@gmail.com, phone at (608) 313-5373, LinkedIn at https://www.linkedin.com/in/bradmatera, GitHub at https://github.com/BradleyMatera, or his portfolio at https://bradleymatera.dev.",
+        "rawPrimary": "You can contact Bradley through his email at https://bradleymatera.dev/contact/, phone at [phone withheld], LinkedIn at https://www.linkedin.com/in/bradmatera, GitHub at https://github.com/BradleyMatera, or his portfolio at https://bradleymatera.dev.",
         "rawRepair": null
       },
-      "reply": "You can contact Bradley through his email at bradmatera@gmail.com, phone at (608) 313-5373, LinkedIn at https://www.linkedin.com/in/bradmatera, GitHub at https://github.com/BradleyMatera, or his portfolio at https://bradleymatera.dev.",
+      "reply": "You can contact Bradley through his email at https://bradleymatera.dev/contact/, phone at [phone withheld], LinkedIn at https://www.linkedin.com/in/bradmatera, GitHub at https://github.com/BradleyMatera, or his portfolio at https://bradleymatera.dev.",
       "previousReply": "Based on the public profile, there is no verified evidence of documented public weaknesses. However, Bradley Matera has documented learning and gap areas, including Data structures and algorithms (DSA) and turning a brand-new problem into working code from a blank file without guidance. These areas may be worth exploring further in an interview or conversation to understand Bradley's growth and development as a junior candidate."
     },
     {
@@ -2304,7 +2304,7 @@
         "rawRepair": null
       },
       "reply": "The chat is free because Scout keeps its normal generative inference inside Cloudflare Workers AI's included free allocation, the public widget is served from GitHub Pages, and the chat backend runs on a free-tier GCP VM.",
-      "previousReply": "You can contact Bradley through his email at bradmatera@gmail.com, phone at (608) 313-5373, LinkedIn at https://www.linkedin.com/in/bradmatera, GitHub at https://github.com/BradleyMatera, or his portfolio at https://bradleymatera.dev."
+      "previousReply": "You can contact Bradley through his email at https://bradleymatera.dev/contact/, phone at [phone withheld], LinkedIn at https://www.linkedin.com/in/bradmatera, GitHub at https://github.com/BradleyMatera, or his portfolio at https://bradleymatera.dev."
     },
     {
       "conversation": "Recruiter production workflow",

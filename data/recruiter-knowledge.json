@@ -12,8 +12,6 @@
     "preferredName": "Brad",
     "title": "Early-career Software Engineer",
     "location": "Davis, Illinois",
-    "email": "bradmatera@gmail.com",
-    "phone": "(608) 313-5373",
     "portfolioUrl": "https://bradleymatera.dev/",
     "linkedInUrl": "https://www.linkedin.com/in/bradmatera",
     "gitHubUrl": "https://github.com/BradleyMatera",
@@ -30,7 +28,8 @@
       },
       "employmentHasBegun": false,
       "activelyJobSeeking": false
-    }
+    },
+    "contactUrl": "https://bradleymatera.dev/contact/"
   },
   "summary": {
     "whoIAm": "Early-career software engineer focused on JavaScript, TypeScript, React, Node.js, AWS projects, debugging, and clear documentation. I am early in my career, but I learn quickly, work carefully in existing codebases, and like building useful software that can be explained and maintained.",
@@ -107,8 +106,7 @@
       "Salesforce Administrator",
       "ServiceNow Administrator",
       "IT Technician"
-    ],
-    "relocation": "Open to relocation."
+    ]
   },
   "education": {
     "degree": "Bachelor of Science in Web Development (B.S.)",
@@ -669,10 +667,6 @@
   ],
   "interviewStories": [
     {
-      "prompt": "Tell me about yourself",
-      "answer": "I am a junior software engineer based in Davis, Illinois, open to relocation. My background is web development, AWS support engineering training, troubleshooting, documentation, and AI-assisted development. I finished a B.S. in Web Development at Full Sail, completed an AWS internship focused on cloud support and guided troubleshooting labs, and worked on CIRIS Ethical AI as a freelance junior frontend developer. Before tech, I worked in roles that required communication, pressure, documentation, and reliability, including case management, construction, animal care and volunteer work at Mason County Kitten Rescue, and the U.S. Army as a 68W Health Care Specialist / Combat Medic with a deployment to Afghanistan."
-    },
-    {
       "prompt": "Walk me through your resume",
       "answer": "I would start with Full Sail, where I built my web development foundation and worked with JavaScript, React, Node.js, SQL, and project-based development. Then I would talk about the AWS internship, where I completed support engineering training, guided cloud troubleshooting labs, Juniper/Junos labs in Jupyter Notebooks, and an AWS capstone using Lambda, DynamoDB, S3, and Amplify. After that I would cover CIRIS Ethical AI, where I worked on local setup, onboarding docs, JWT guidance, small merged code updates, token-verification logging, lint fixes, error messages, and GitHub Issues. I would also mention Mason County case management, Mason County Kitten Rescue where I started as a paid animal care associate and continued as a volunteer, construction and roofing, and the U.S. Army where I served as a 68W Health Care Specialist / Combat Medic with a deployment to Afghanistan. Those roles built my communication, discipline, pressure management, and reliability."
     },
@@ -758,16 +752,12 @@
       "answer": "Bradley's professional focus is tech, IT, and software support, and he is not targeting healthcare or direct-care roles. That said, he has adjacent experience that transfers: he was a 68W Health Care Specialist / Combat Medic in the U.S. Army, worked as a case manager for Mason County Veterans/Drug/Mental Health Court, and spent two years as an animal care associate and volunteer at Mason County Kitten Rescue doing daily care, monitoring health, and assisting with basic medical needs. He has not worked as a Direct Support Professional or in assisted living, so he cannot claim direct experience there, but he has shown he can handle responsibility, documentation, communication, and care under pressure."
     },
     {
-      "question": "Is Bradley open to relocation?",
-      "answer": "Yes. He is based in Davis, Illinois and open to relocation."
-    },
-    {
       "question": "What is Bradley's work style?",
       "answer": "He learns quickly, documents what he learns, debugs carefully, makes small reviewable changes, and verifies AI-generated suggestions instead of trusting them blindly."
     },
     {
       "question": "How can I contact Bradley?",
-      "answer": "Email bradmatera@gmail.com, phone (608) 313-5373, LinkedIn www.linkedin.com/in/bradmatera, or portfolio https://bradleymatera.dev/."
+      "answer": "Use the contact form at https://bradleymatera.dev/contact/"
     },
     {
       "question": "What is Scout?",
@@ -787,7 +777,7 @@
     },
     {
       "question": "Can I hire Bradley to set up my website?",
-      "answer": "Yes. Bradley's public professional site lists website design, website repair, small-business website builds, local SEO, Google Business Profile work, hosting, maintenance, and consultations. Contact him through https://bradleymatera.dev/ or bradmatera@gmail.com to discuss scope."
+      "answer": "Use the contact form at https://bradleymatera.dev/contact/"
     },
     {
       "question": "Does Bradley freelance?",
@@ -910,15 +900,6 @@
     "updateInstructions": "Edit this file, commit, and push to GitHub. The GCP API will fetch the updated raw URL automatically."
   },
   "sourceMaterial": [
-    {
-      "title": "Resume facts",
-      "source": "file:///Users/bradleymatera/Desktop/Resumes/99_AI_Context/Resume_Facts_Do_Not_Exaggerate.md",
-      "tags": [
-        "resume",
-        "guardrails"
-      ],
-      "content": "Resume Facts Do Not Exaggerate Source of truth: 00 CURRENT/Canonical Current Resume/matera bradley Junior Software Engineer.pdf Current LinkedIn experience source: 00 CURRENT/LinkedIn/LinkedIn Current Experience.md What Can Safely Be Claimed Bradley Matera is positioning as a Junior Software Engineer. He is based in Davis, Illinois and is open to relocation. He has a B.S. in Web Development from Full Sail University, with the current resume stating graduation on October 30, 2025. He completed an AWS support/cloud engineering internship from May 2025 to August 2025. He has AWS Certified Solutions Architect Associate and AWS Certified AI Practitioner certifications. He has freeCodeCamp certifications in JavaScript Algorithms and Data Structures and Responsive Web Design. He has experience"
-    },
     {
       "title": "Resume facts",
       "source": "file:///Users/bradleymatera/Desktop/Resumes/99_AI_Context/Resume_Facts_Do_Not_Exaggerate.md",
@@ -2491,14 +2472,6 @@
       "tags": [
         "blog"
       ],
-      "content": "accidentally committing a .env file and having to rotate API keys (GitHub secret scanning) Build pipeline failures — a dependency version mismatch that built locally but failed in CI because the Node version differed Caching stale data — a CDN serving an old HTML file after a deploy because the cache invalidation was misconfigured IAM permission errors — a Lambda function silently failing because its execution role lacked s3:GetObject on the target bucket My current role is not software, and that is fine I currently work as a maintenance technician. It is not a coding job, but it is still operations: handle requests, diagnose issues, coordinate fixes, document what was done, and manage competing priorities. That mindset maps directly into support engineering, site reliability, and"
-    },
-    {
-      "title": "from medic to engineer",
-      "source": "file:///Users/bradleymatera/Desktop/gatsby-starter-minimal-blog/content/posts/from-medic-to-engineer/index.mdx",
-      "tags": [
-        "blog"
-      ],
       "content": "infrastructure roles where the job is keeping systems functional and responding when they are not. The day to day operational behaviors that transfer directly: Ticket triage — prioritizing work orders by urgency and impact, same as incident triage Root cause diagnosis — tracing a facility issue back to its source rather than just patching the symptom Coordinated handoffs — communicating with vendors and other technicians so no context is lost Preventive maintenance scheduling — analogous to scheduled patching and health checks in SRE work Documentation — logging every action taken so the next technician (or on call engineer) has context What this adds up to The outcome of this path is not a claim to be a senior engineer. It is a body of verifiable work: Completed AWS labs and guided"
     },
     {
@@ -3044,14 +3017,6 @@
         "blog"
       ],
       "content": "is only visible after a tab click, or your contact info is inside an accordion, you are betting your entire portfolio on someone choosing to interact. Most people will not. Build the readable base first Create a folder and make a single HTML file. This is intentionally plain because the whole point is making sure the content is readable without styling or scripts. File: index.html html <!doctype html Bradley Matera Portfolio Skip to content Bradley Matera Systems minded builder. I ship small demos and keep them readable. Projects About Contact Projects These are fast links to real work. Details can come later, but the list has to scan fast. AnimalSounds Small interactive demo focused on clean UI and quick scanning. WebGPU Triangle Demo A minimal graphics demo that proves the project runs"
-    },
-    {
-      "title": "interactive portfolios",
-      "source": "file:///Users/bradleymatera/Desktop/gatsby-starter-minimal-blog/content/posts/interactive-portfolios/index.mdx",
-      "tags": [
-        "blog"
-      ],
-      "content": "and renders. About I care about repeatable builds, clear structure, and projects that do not fall apart once they are deployed. I would rather have one clean interaction that works everywhere than five effects that look good only on my machine. Contact Email: bradmatera@gmail.com At this point, open the file in a browser and do one boring check that matters. Hit Tab until the skip link appears, press Enter, and confirm focus jumps into the main content. If the page is readable and the skip link works, the foundation is solid. Add one interaction without hiding core content The safest first interaction is a detail panel that is clearly \"extra\" and does not contain anything essential. The Projects list stays visible. The interaction simply gives a way to expand optional context. Add this"
     },
     {
       "title": "interactive portfolios",
@@ -6667,23 +6632,7 @@
       "tags": [
         "blog"
       ],
-      "content": "might bookmark the page. They usually leave. Why it matters: A clear CTA gives the visitor a single, obvious action to take. \"Call now,\" \"Request a quote,\" \"Book online.\" One action, not three. Multiple CTAs compete with each other and reduce the chance of any action being taken. Good: A button that says \"Call (608) 313-5373\" or \"Request a Free Estimate.\" Bad: Three buttons: \"Learn More,\" \"About Us,\" \"Contact.\" No clear primary action. How to write it: Pick one primary action and make it a button. Use action text, not generic text. \"Call Now\" is better than \"Click Here.\" \"Get a Free Estimate\" is better than \"Submit.\" Make the button a contrasting color so it stands out. How does above the fold change on mobile? On mobile, above the fold is roughly 600 800 pixels — less than half of a"
-    },
-    {
-      "title": "what belongs above the fold",
-      "source": "file:///Users/bradleymatera/Desktop/gatsby-starter-minimal-blog/content/posts/what-belongs-above-the-fold/index.mdx",
-      "tags": [
-        "blog"
-      ],
       "content": "desktop screen. Prioritize the headline and the call to action, since those two must be visible. Put the service area and pricing in a smaller subheadline below the main headline. Use a single column layout and test on an actual phone, not just a resized browser window. Above the fold on mobile is roughly 600 800 pixels. Less than half of a desktop screen. What to do: Prioritize the headline and the CTA. Those two must be visible. The service area and pricing can go in a smaller subheadline below the main headline. Use a single column layout. Do not try side by side elements on mobile. Test on an actual phone. A browser at 375px width is not the same as a real device. What does a good vs bad above the fold layout look like? A bad layout uses a rotating image slider, a generic \"Welcome\""
-    },
-    {
-      "title": "what belongs above the fold",
-      "source": "file:///Users/bradleymatera/Desktop/gatsby-starter-minimal-blog/content/posts/what-belongs-above-the-fold/index.mdx",
-      "tags": [
-        "blog"
-      ],
-      "content": "headline, multiple competing buttons, and no phone number, service area, or pricing. A good layout uses one static compressed hero image, a specific headline like \"Plumbing Repairs for Homeowners in Durand, IL,\" a subheadline with pricing, and one clear call to action button. The good layout tells a visitor everything in one screen. Bad layout: Full width slider with 5 rotating images \"Welcome to Smith Plumbing\" headline Three buttons: Home, Services, About No phone number, service area, or pricing visible Good layout: One static hero image (compressed, under 200KB) Headline: \"Plumbing Repairs for Homeowners in Durand, IL\" Subheadline: \"Same day service available. Service calls start at $89.\" One button: \"Call (608) 313-5373\" Phone number visible in header on every page The good layout"
     },
     {
       "title": "what belongs above the fold",
@@ -7076,14 +7025,6 @@
         "website"
       ],
       "content": "export const title = \"Contact\";"
-    },
-    {
-      "title": "success",
-      "source": "file:///Users/bradleymatera/Desktop/gatsby-starter-minimal-blog/content/pages/contact/success.mdx",
-      "tags": [
-        "website"
-      ],
-      "content": "Just email me directly You don't need a contact form. Please email me at bradmatera@gmail.com and I'll reply within one business day."
     },
     {
       "title": "contributions",
@@ -7995,14 +7936,6 @@
       "tags": [
         "website"
       ],
-      "content": "Support & Refund Policy For help with downloads, payments, or access issues, email bradmatera@gmail.com with your order ID. Most issues are resolved within 24 hours. Support tiers Support tiers Plan Response time What's included Monthly cost Starter 24 hours Hosting, updates, backups, 30 day warranty, monthly care plan $37/month Growth 24 hours Hosting, updates, backups, content edits, priority support $67/month Premium 24 hours Hosting, updates, backups, content edits, SEO monitoring, priority support $97/month Hourly Best effort, scheduled Small fixes, maintenance, and troubleshooting billed per hour $65/hour (no monthly plan) How do I get help with a download or payment issue? If you need help with a download, payment, or access issue, email bradmatera@gmail.com with your order ID. Most"
-    },
-    {
-      "title": "support",
-      "source": "file:///Users/bradleymatera/Desktop/gatsby-starter-minimal-blog/content/pages/support/index.mdx",
-      "tags": [
-        "website"
-      ],
       "content": "issues are resolved within 24 hours. Include your order ID, the email used at checkout, and a description of the problem so support can locate your purchase quickly. What is the refund policy for digital downloads? Digital downloads are generally non refundable once accessed. If a file is broken or missing, contact support within 7 days of purchase and we will fix the issue or issue a full refund. Affiliate products are sold by third party merchants and follow their respective refund policies. Seller disclosure Affiliate products are sold by third party merchants. Bradley Matera is not the seller or creator of affiliate products. Direct digital downloads are sold by Bradley Matera. Refunds Digital downloads are generally non refundable once accessed. If a file is broken or missing, contact"
     },
     {
@@ -8012,14 +7945,6 @@
         "website"
       ],
       "content": "support within 7 days and we will fix the issue or issue a refund. Common Issues Missing download link: Return to your success link from Stripe or refresh the /success page with the same session id . Need to view purchases: Go to /purchases (customer portal) and sign in. Payment not verified: Stripe may still be processing. Wait a minute and refresh. Need a new link: Support can rotate files and issue a new link if needed."
-    },
-    {
-      "title": "Brad_Master_Profile",
-      "source": "file:///Users/bradleymatera/Desktop/Resumes/99_AI_Context/Brad_Master_Profile.md",
-      "tags": [
-        "resume"
-      ],
-      "content": "Brad Master Profile Source of truth: 00 CURRENT/Canonical Current Resume/matera bradley Junior Software Engineer.pdf Use this file for current job search context. Do not use older resumes as current facts unless Bradley explicitly approves the fact. Current LinkedIn experience context comes from 00 CURRENT/LinkedIn/LinkedIn Current Experience.md . Name Bradley Matera Current Title / Positioning Junior Software Engineer with experience in web development, cloud support fundamentals, data engineering concepts, troubleshooting, documentation, and AI assisted development workflows. Location Davis, Illinois. Open to relocation. Contact Links Present On Current Resume Phone: [phone withheld] Email: bradmatera@gmail.com LinkedIn: www.linkedin.com/in/bradmatera Portfolio: https://bradleymatera.dev/"
     },
     {
       "title": "Brad_Master_Profile",
@@ -8068,14 +7993,6 @@
         "resume"
       ],
       "content": "resumes, LinkedIn text, cover letters, interview prep, application packets, or profile summaries unless Bradley specifically asks."
-    },
-    {
-      "title": "Interview_Stories",
-      "source": "file:///Users/bradleymatera/Desktop/Resumes/99_AI_Context/Interview_Stories.md",
-      "tags": [
-        "resume"
-      ],
-      "content": "Interview Stories Use the current canonical resume and 00 CURRENT/LinkedIn/LinkedIn Current Experience.md as the base. Keep answers honest, direct, and junior level. Tell Me About Yourself I am a junior software engineer based in Davis, Illinois, and I am open to relocation. My background is web development, AWS support engineering training, troubleshooting, documentation, and AI assisted development. I finished a B.S. in Web Development at Full Sail, completed an AWS internship focused on cloud support and guided troubleshooting labs, and worked on CIRIS Ethical AI as a freelance junior frontend developer. Before tech, I worked in roles that required communication, pressure, documentation, and reliability, including case management, construction, and the Army. Walk Me Through Your Resume"
     },
     {
       "title": "Interview_Stories",
@@ -9842,7 +9759,7 @@
     },
     {
       "id": "website-hire",
-      "answer": "Yes, Bradley offers website design, website repair, small-business website builds, local SEO, Google Business Profile work, hosting, maintenance, and consultations. The best way to ask about a project is through https://bradleymatera.dev/ or bradmatera@gmail.com."
+      "answer": "Use the contact form at https://bradleymatera.dev/contact/"
     }
   ],
   "business": {
@@ -9886,8 +9803,7 @@
     "availability": "Bradley accepts freelance and small-business web work. The best way to ask about a project is through the contact options on https://bradleymatera.dev/.",
     "contact": {
       "portfolio": "https://bradleymatera.dev/",
-      "email": "bradmatera@gmail.com",
-      "phone": "(608) 313-5373"
+      "contactUrl": "https://bradleymatera.dev/contact/"
     },
     "notes": "These services are based on the current public professional website. Specific project scope, pricing, and timeline require direct contact."
   }

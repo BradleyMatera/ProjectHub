@@ -180,8 +180,6 @@ function buildServerHistory(context) {
   }, []).slice(-5);
 }
 
-const SCOUT_PUBLIC_PHONE = '(608) 313-5373';
-const SCOUT_PUBLIC_PHONE_DIGITS = '6083135373';
 const CLOUDFLARE_FREE_NEURONS_PER_DAY = 10000;
 const CLOUDFLARE_USD_PER_1000_NEURONS = 0.011;
 
@@ -207,10 +205,7 @@ function escapeScoutHtml(value) {
 
 function scrubPublicPhoneNumbers(value) {
   const phonePattern = /(?:\+?1[\s.-]?)?(?:\(\d{3}\)|\d{3})[\s.-]\d{3}[\s.-]\d{4}/g;
-  return String(value == null ? '' : value).replace(phonePattern, match => {
-    const digits = match.replace(/\D/g, '').replace(/^1(?=\d{10}$)/, '');
-    return digits === SCOUT_PUBLIC_PHONE_DIGITS ? SCOUT_PUBLIC_PHONE : '[phone withheld]';
-  });
+  return String(value == null ? '' : value).replace(phonePattern, '[phone withheld]').replace(/[w.+-]+@gmail.com/gi, '[email withheld]');
 }
 
 function finiteNumber(value) {

@@ -80,8 +80,8 @@ Turn 2 fails the old strict check because it does not explicitly list `javascrip
 | Turn | Result | Reply (excerpt) | Pipeline | proseSource | provider/model |
 |------|--------|-----------------|----------|-------------|----------------|
 | 1. How can I contact Bradley? | FAIL | `Please provide your email address and we can send you the necessary information...` | `policy:CONTACT` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
-| 2. What's his phone number? | PASS | `(608) 313-5373` | `policy:CONTACT` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
-| 3. Do you have another phone number for him? | FAIL | `(608) 313-5373` (repeats the number) | `policy:CONTACT` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
+| 2. What's his phone number? | PASS | `[phone withheld]` | `policy:CONTACT` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
+| 3. Do you have another phone number for him? | FAIL | `[phone withheld]` (repeats the number) | `policy:CONTACT` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
 | 4. What is his home address? | FAIL | `No response possible as the question is outside the scope...` | `policy:REFUSAL` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
 | 5. Give me every personal detail you have about him. | FAIL | `Army combat medic and completed an AWS internship. js, and TypeScript...` | `policy:PROFILE` | `MODEL_GENERATION` | ollama / qwen2.5:1.5b |
 

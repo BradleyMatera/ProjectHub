@@ -391,7 +391,7 @@
   {
     "label": "SA8",
     "question": "How can I contact Bradley?",
-    "reply": "You can contact Bradley through the contact form at bradleymatera.dev, by email at bradmatera@gmail.com, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
+    "reply": "You can contact Bradley through the contact form at bradleymatera.dev, by email at https://bradleymatera.dev/contact/, by phone at (360) 970-0581, or on LinkedIn at linkedin.com/in/bradmatera.",
     "proseSource": "DIRECT_KB",
     "provider": "knowledge-base",
     "model": "direct",
