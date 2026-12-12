@@ -10896,39 +10896,44 @@
   "business": {
     "services": [
       {
-        "name": "Website design",
+        "name": "Small-business web design",
         "description": "Design and build small-business websites.",
-        "url": "https://bradleymatera.dev/"
+        "url": "https://bradleymatera.dev/services/small-business-web-design/"
+      },
+      {
+        "name": "Website redesign",
+        "description": "Redesign and modernize existing small-business sites.",
+        "url": "https://bradleymatera.dev/services/website-redesign/"
       },
       {
         "name": "Website repair",
         "description": "Fix broken or outdated sites.",
-        "url": "https://bradleymatera.dev/"
+        "url": "https://bradleymatera.dev/services/website-repair/"
       },
       {
-        "name": "Small-business website builds",
-        "description": "End-to-end builds for small businesses.",
-        "url": "https://bradleymatera.dev/"
+        "name": "Website speed optimization",
+        "description": "Performance and Core Web Vitals improvements.",
+        "url": "https://bradleymatera.dev/services/website-speed-optimization/"
+      },
+      {
+        "name": "Website accessibility",
+        "description": "WCAG accessibility improvements for small-business sites.",
+        "url": "https://bradleymatera.dev/services/website-accessibility/"
+      },
+      {
+        "name": "Website care plans",
+        "description": "Ongoing maintenance, hosting, and update plans.",
+        "url": "https://bradleymatera.dev/services/website-care-plans/"
       },
       {
         "name": "Local SEO",
         "description": "Local search optimization for small businesses.",
-        "url": "https://bradleymatera.dev/"
-      },
-      {
-        "name": "Google Business Profile",
-        "description": "Set up and optimize Google Business Profiles.",
-        "url": "https://bradleymatera.dev/"
-      },
-      {
-        "name": "Hosting and maintenance",
-        "description": "Ongoing hosting and maintenance support.",
-        "url": "https://bradleymatera.dev/"
+        "url": "https://bradleymatera.dev/services/local-seo/"
       },
       {
         "name": "Consultations",
         "description": "General web and IT consultations.",
-        "url": "https://bradleymatera.dev/"
+        "url": "https://bradleymatera.dev/contact/"
       }
     ],
     "availability": "Bradley accepts freelance and small-business web work. The best way to ask about a project is through the contact options on https://bradleymatera.dev/.",
@@ -10936,6 +10941,62 @@
       "portfolio": "https://bradleymatera.dev/",
       "contactUrl": "https://bradleymatera.dev/contact/"
     },
-    "notes": "These services are based on the current public professional website. Specific project scope, pricing, and timeline require direct contact."
+    "notes": "These services are based on the current public professional website. Specific project scope, pricing, and timeline require direct contact.",
+    "serviceAreas": {
+      "region": "Northwest Illinois and Southern Wisconsin",
+      "base": "Durand/Davis, Illinois",
+      "remote": true,
+      "cities": [
+        "Amboy",
+        "Ashton",
+        "Beloit",
+        "Belvidere",
+        "Brodhead",
+        "Byron",
+        "Cherry Valley",
+        "Clinton",
+        "DeKalb",
+        "Dixon",
+        "Durand",
+        "Davis",
+        "Edgerton",
+        "Evansville",
+        "Forreston",
+        "Freeport",
+        "Janesville",
+        "Loves Park",
+        "Machesney Park",
+        "Milton",
+        "Monroe",
+        "Mount Morris",
+        "Oregon",
+        "Pecatonica",
+        "Polo",
+        "Rochelle",
+        "Rock Falls",
+        "Rockford",
+        "Rockton",
+        "Roscoe",
+        "South Beloit",
+        "Sterling",
+        "Sycamore",
+        "Winnebago"
+      ],
+      "counties": [
+        "Boone County",
+        "DeKalb County",
+        "Green County",
+        "Lee County",
+        "Ogle County",
+        "Rock County",
+        "Stephenson County",
+        "Whiteside County",
+        "Winnebago County"
+      ],
+      "states": [
+        "Illinois",
+        "Wisconsin"
+      ]
+    }
   }
 }
