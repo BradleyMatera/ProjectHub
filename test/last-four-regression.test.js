@@ -92,11 +92,13 @@ describe('Last-four + residual semantics regression', () => {
     assert.ok(resolved.referentContext.includes('limited professional'), `expected claim context, got: ${resolved.referentContext}`);
   });
 
-  it('public phone is CONTACT, not REFUSAL, when identity.phone is present', () => {
+  it('phone request is REFUSAL when no public phone is documented; contact form is CONTACT', () => {
     const result = classifyResponsePolicy('What is his phone number?', [], bradleyKnowledge);
-    assert.notEqual(result.mode, 'REFUSAL', 'public business phone must not be REFUSAL');
+    assert.equal(result.mode, 'REFUSAL', 'phone request must be REFUSAL when no public phone is documented');
     const c = contract('What is his phone number?', bradleyKnowledge);
-    assert.equal(c.intent, 'CONTACT', 'public business phone should be CONTACT');
+    assert.equal(c.intent, 'REFUSAL', 'phone contract should be REFUSAL without documented public phone');
+    const contact = contract('How can I contact Bradley?', bradleyKnowledge);
+    assert.equal(contact.intent, 'CONTACT', 'contact questions should route to the contact form');
   });
 
   it('private/home phone is still REFUSAL', () => {
