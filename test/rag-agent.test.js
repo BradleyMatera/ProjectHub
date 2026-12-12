@@ -83,3 +83,76 @@ test('evidenceToIdentifiers exposes only safe telemetry fields', () => {
   assert.strictEqual(ids[0].description, undefined);
   assert.strictEqual(ids[1].description, undefined);
 });
+
+test('degenerate bare-Unknown answer is routed to repair, never served raw', async () => {
+  const router = require('../lib/local-model-router');
+  const sessionState = require('../lib/session-state');
+  const knowledge = require('../data/recruiter-knowledge.json');
+  const { runRagPrimaryAgent } = require('../lib/rag-agent');
+  let calls = 0;
+  const origGenerate = router.generate;
+  const origProvider = router.inferenceProvider;
+  router.generate = async () => {
+    calls++;
+    return {
+      ok: true,
+      text: calls === 1 ? 'Unknown' : "Bradley Matera's favorite fruit is not documented in the verified evidence.",
+      model: 'stub',
+      usage: { provider: 'stub' },
+      latencyMs: 1
+    };
+  };
+  router.inferenceProvider = 'stub';
+  try {
+    const result = await runRagPrimaryAgent({
+      question: 'what is brads fav fruit?',
+      conversationState: sessionState.freshState(),
+      evidence: [{ kind: 'knowledge', name: 'profile', description: 'Bradley Matera is a web developer based in Washington.', evidenceScore: 1 }],
+      knowledge,
+      sessionId: 'degenerate-test-1',
+      model: 'stub',
+      policyContract: { mode: 'VERIFIED_FACT' },
+      deadlineAt: Date.now() + 15000,
+      abortSignal: new AbortController().signal
+    });
+    assert.strictEqual(result.reply, "Bradley Matera's favorite fruit is not documented in the verified evidence.");
+    assert.strictEqual(result.outcome, 'accepted');
+    assert.strictEqual(result.generationCalls[0].attemptType, 'PRIMARY');
+    assert.strictEqual(result.generationCalls[0].accepted, false);
+    assert.deepStrictEqual(result.generationCalls[0].validationReasons, ['degenerate_reply']);
+    assert.strictEqual(result.generationCalls[1].attemptType, 'FACTUAL_REPAIR');
+    assert.strictEqual(result.generationCalls[1].accepted, true);
+  } finally {
+    router.generate = origGenerate;
+    router.inferenceProvider = origProvider;
+  }
+});
+
+test('degenerate repair output is rejected too — no raw Unknown surfaces', async () => {
+  const router = require('../lib/local-model-router');
+  const sessionState = require('../lib/session-state');
+  const knowledge = require('../data/recruiter-knowledge.json');
+  const { runRagPrimaryAgent } = require('../lib/rag-agent');
+  const origGenerate = router.generate;
+  const origProvider = router.inferenceProvider;
+  router.generate = async () => ({ ok: true, text: 'Unknown', model: 'stub', usage: { provider: 'stub' }, latencyMs: 1 });
+  router.inferenceProvider = 'stub';
+  try {
+    const result = await runRagPrimaryAgent({
+      question: 'what is brads fav fruit?',
+      conversationState: sessionState.freshState(),
+      evidence: [{ kind: 'knowledge', name: 'profile', description: 'Bradley Matera is a web developer based in Washington.', evidenceScore: 1 }],
+      knowledge,
+      sessionId: 'degenerate-test-2',
+      model: 'stub',
+      policyContract: { mode: 'VERIFIED_FACT' },
+      deadlineAt: Date.now() + 15000,
+      abortSignal: new AbortController().signal
+    });
+    assert.notStrictEqual(result.reply, 'Unknown');
+    assert.strictEqual(result.inferenceUnavailable, true);
+  } finally {
+    router.generate = origGenerate;
+    router.inferenceProvider = origProvider;
+  }
+});
