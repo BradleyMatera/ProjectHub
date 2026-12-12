@@ -156,3 +156,45 @@ test('degenerate repair output is rejected too — no raw Unknown surfaces', asy
     router.inferenceProvider = origProvider;
   }
 });
+
+test('degenerate repair output gets a DEGENERATE_RETRY that can succeed', async () => {
+  const router = require('../lib/local-model-router');
+  const sessionState = require('../lib/session-state');
+  const knowledge = require('../data/recruiter-knowledge.json');
+  const { runRagPrimaryAgent } = require('../lib/rag-agent');
+  let calls = 0;
+  const origGenerate = router.generate;
+  const origProvider = router.inferenceProvider;
+  router.generate = async () => {
+    calls++;
+    return {
+      ok: true,
+      text: calls < 3 ? 'Unknown' : "Bradley Matera's favorite fruit is not documented in his verified profile.",
+      model: 'stub',
+      usage: { provider: 'stub' },
+      latencyMs: 1
+    };
+  };
+  router.inferenceProvider = 'stub';
+  try {
+    const result = await runRagPrimaryAgent({
+      question: 'what is brads fav fruit?',
+      conversationState: sessionState.freshState(),
+      evidence: [{ kind: 'knowledge', name: 'profile', description: 'Bradley Matera is a web developer based in Washington.', evidenceScore: 1 }],
+      knowledge,
+      sessionId: 'degenerate-test-3',
+      model: 'stub',
+      policyContract: { mode: 'VERIFIED_FACT' },
+      deadlineAt: Date.now() + 15000,
+      abortSignal: new AbortController().signal
+    });
+    assert.strictEqual(result.reply, "Bradley Matera's favorite fruit is not documented in his verified profile.");
+    assert.strictEqual(result.outcome, 'accepted');
+    assert.strictEqual(result.generationCalls.length, 3);
+    assert.strictEqual(result.generationCalls[2].attemptType, 'DEGENERATE_RETRY');
+    assert.strictEqual(result.generationCalls[2].accepted, true);
+  } finally {
+    router.generate = origGenerate;
+    router.inferenceProvider = origProvider;
+  }
+});
